@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Матрёшки: мастерская чудес</title>
+    <link rel="stylesheet" href="css/style.css">
+    <main>
+        <header><b>✿ Мастерская чудес</b>
+            <nav><a href="pages/rating.html">Рейтинг</a><button id="rules">Правила</button>
+            </nav>
+        </header>
+        <section class="home">
+            <div class="panel">
+                <h1>Матрёшки:<br>мастерская чудес</h1>
+                <p>Собирай, лови и выращивай весёлых матрёшек!</p>
+                <form class="fields" id="start">
+                    <label>Твоё имя <input required maxlength="24" id="name" placeholder="Например, Маша"></label>
+                    <label>
+                        Сложность <select id="difficulty"><option value="0">Лёгкая</option><option value="1">Средняя</option><option value="2">Сложная</option></select>
+                    </label>
+                    <button class="primary">Начать игру →</button>
+                </form>
+                <p style="margin-top:12px"><label>Демонстрация: <select id="demo"><option value="1">Уровень 1</option><option value="2">Уровень 2</option><option value="3">Уровень 3</option></select></label> <button id="preview">Открыть</button>
+                </p>
+            </div>
+            <div class="art" id="art">
+            </div>
+        </section>
+        <footer><span>Курсовой проект</span>
+        </footer>
+    </main>
+    <dialog id="help">
+        <h2>Как играть</h2>
+        <p>1. Перетаскивай матрёшек от меньшей к большей.</p>
+        <p>2. Лови нужных двойным кликом.</p>
+        <p>3. ЛКМ увеличивает размер, ПКМ уменьшает. Стрелки перемещают выбранную матрёшку.</p>
+        <p>Пробел замораживает движение на 3 секунды один раз за попытку. Для перехода выполни все раунды с точностью от 70% до истечения времени.</p><button onclick="this.closest('dialog').close()">Понятно</button>
+    </dialog>
+    <script src="js/core.js"></script>
+    <script>
+for (let i = 0; i < 3; i++)
+    $('#art').append(toy(make(i, i, i + 1), [75, 110, 145][i], false));
+$('#rules').onclick = () => $('#help').showModal();
+function start(demo = false) {
+    let n = $('#name').value.trim();
+
+    if (!n && !demo)
+        return;
+
+    go('pages/game.html', {
+        id: Date.now().toString(36),
+        name: n || 'Демонстрация',
+        difficulty: +$('#difficulty').value,
+        level: demo ? +$('#demo').value : 1,
+        score: 0,
+        completed: 0,
+        correct: 0,
+        errors: 0,
+        gold: 0,
+        duration: 0,
+        demo
+    });
+}
+$('#start').onsubmit = e => { e.preventDefault(); start(); };
+$('#preview').onclick = () => start(true);
+</script></html>

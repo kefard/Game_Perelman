@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Рейтинг</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <main>
+        <header><b>✿ Мастерская чудес</b><a href="../index.html">Главная</a>
+        </header>
+        <section class="panel rating">
+            <div class="bar">
+                <h2>Рейтинг игроков</h2><select id="filter"><option value="all">Все сложности</option><option value="0">Лёгкая</option><option value="1">Средняя</option><option value="2">Сложная</option></select><select id="sort"><option value="score">По баллам</option><option value="completed">По уровням</option><option value="accuracy">По точности</option><option value="duration">По времени</option></select>
+            </div>
+            <div>
+                <table>
+                    <thead>
+                        <tr><th>Место</th><th>Имя</th><th>Сложность</th><th>Баллы</th><th>Уровни</th><th>Точность</th><th>Время</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rows">
+                    </tbody>
+                </table>
+                <p id="empty">
+                </p>
+            </div>
+            <div class="bar"><button id="prev">←</button><span id="page"></span><button id="next">→</button>
+            </div>
+        </section>
+        <footer>Результаты сохраняются в этом браузере.</footer>
+    </main>
+    <script src="../js/core.js"></script>
+    <script>
+let page = 0;
+function render() {
+    let a = get('rating', [])
+        .filter(r => $('#filter').value === 'all' ||
+            r.difficulty === +$('#filter').value)
+        .map(r => ({
+            ...r,
+            accuracy: r.correct + r.errors
+                ? Math.round(100 * r.correct / (r.correct + r.errors))
+                : 0
+        }));
+
+    let k = $('#sort').value;
+
+    a.sort((x, y) => k === 'duration'
+        ? x[k] - y[k]
+        : y[k] - x[k]);
+
+    let n = innerHeight < 650 ? 5 : 8;
+
+    page = Math.max(0, Math.min(page, Math.ceil(a.length / n) - 1));
+
+    $('#rows').replaceChildren();
+
+    a.slice(page * n, (page + 1) * n).forEach((r, i) => {
+        let tr = document.createElement('tr');
+
+        [
+            page * n + i + 1,
+            r.name,
+            ['Лёгкая', 'Средняя', 'Сложная'][r.difficulty],
+            r.score,
+            r.completed + '/3',
+            r.accuracy + '%',
+            r.duration + ' с'
+        ].forEach(v => {
+            let td = document.createElement('td');
+            td.textContent = v;
+            tr.append(td);
+        });
+
+        $('#rows').append(tr);
+    });
+
+    $('#empty').textContent = a.length
+        ? ''
+        : 'Пока нет результатов. Сыграй первым!';
+
+    $('#page').textContent = `${page + 1} / ${Math.max(1, Math.ceil(a.length / n))}`;
+
+    $('#prev').disabled = page === 0;
+    $('#next').disabled = (page + 1) * n >= a.length;
+}
+    $('#filter').onchange = $('#sort').onchange = () => { page = 0; render(); };
+    $('#prev').onclick = () => { page--; render(); };
+    $('#next').onclick = () => { page++; render(); };
+    window.onresize = render;
+    render();
+    </script>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Результат</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <main>
+        <header><b>✿ Мастерская чудес</b><a href="../index.html">Главная</a>
+        </header>
+        <section class="panel result">
+            <div>
+                <h1 id="title">Результат</h1>
+                <p id="name">
+                </p>
+                <div class="score" id="score">
+                </div>
+                <p>баллов</p>
+                <p id="stats">
+                </p>
+                <div class="bar"><button class="primary" id="again">Играть снова</button><a href="rating.html">Рейтинг</a>
+                </div>
+            </div>
+            <div class="art" id="art">
+            </div>
+        </section>
+        <footer>Спасибо за игру!</footer>
+    </main>
+    <script src="../js/core.js"></script>
+    <script>
+let r = readSession() || get('lastResult', null);
+if (r) {
+    $('#title').textContent = r.status === 'completed' ? 'Молодец!' : 'Попробуй ещё!';
+    $('#name').textContent = r.name;
+    $('#score').textContent = r.score;
+    $('#stats').textContent = `Уровни: ${r.completed}/3 • Точность: ${r.correct + r.errors ? Math.round(100 * r.correct / (r.correct + r.errors)) : 0}% • Золотые: ${r.gold} • Время: ${r.duration} с`;
+    $('#again').onclick = () => 
+    go('game.html', 
+    { id: Date.now().toString(36), 
+        name: r.name, 
+        difficulty: r.difficulty, 
+        level: 1, 
+        score: 0, 
+        completed: 0, 
+        correct: 0, 
+        errors: 0, 
+        gold: 0, 
+        duration: 0, 
+        demo: false 
+    });
+}
+else
+    $('#again').onclick = () => location.href = '../index.html';
+$('#art').append(toy({ ...make(), gold: true }, 170, false));
+</script></html>
