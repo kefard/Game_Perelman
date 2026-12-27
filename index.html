@@ -6,7 +6,10 @@
     <link rel="stylesheet" href="css/style.css">
     <main>
         <header><b>✿ Мастерская чудес</b>
-            <nav><a href="pages/rating.html">Рейтинг</a><button id="rules">Правила</button>
+            <nav>
+                <a href="pages/rating.html">Рейтинг</a>
+                <button id="rules">Правила</button>
+                <button id="soundToggle" type="button">🔊 Звук: вкл.</button>
             </nav>
         </header>
         <section class="home">
@@ -40,6 +43,7 @@
         <button onclick="this.closest('dialog').close()">Понятно</button>
     </dialog>
     <script src="js/core.js"></script>
+    <script src="js/sound.js" defer></script>
     <script>
 for (let i = 0; i < 3; i++)
     $('#art').append(toy(make(i, i, i + 1), [75, 110, 145][i], false));
